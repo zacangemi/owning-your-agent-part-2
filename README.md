@@ -1,4 +1,4 @@
-# Owning Your Agent prt 2 — Local Agent with Hermes on a Single RTX 3090; pushing the absolute limits
+# Owning Your Agent, Part 2: Local Agents in the Wild — Using Hermes to Upgrade My WHOOP
 
 **Status:** 🚧 Coming Soon — Research in Development
 

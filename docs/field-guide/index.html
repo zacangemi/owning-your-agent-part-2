@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>When 27B Feels Bigger: A Local Qwen3.8 Agent Field Guide</title>
+  <meta name="description" content="A local, dependency-free field guide to a Qwen3.8-27B-FP8 + vLLM MTP-2 deployment: measured decode rates, draft acceptance, thermals, and Hermes operational lessons from campaign OYA2-HERMES-HEAVY-RERUN-20260827.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Local deployment field guide · campaign OYA2-HERMES-HEAVY-RERUN-20260827</p>
+      <h1>When 27B Feels Bigger: A Local Qwen3.8 Agent Field Guide</h1>
+      <p class="lede">A 27B FP8 model on two GPUs, pushed by an agent that keeps a 131,072-token conversation
+      window and compacts at 80%. This guide lays out the measured decode behavior of the parent checkpoint
+      against three multi-token-prediction (MTP) configurations, and what that means for running a Hermes
+      agent against it. Every figure on this page is taken from the campaign's frozen measured packet
+      (<code>artifact/data.json</code>) — no value was independently measured or re-derived for this page;
+      the few deltas and derived quantities shown are computed from the frozen values and labeled as such.</p>
+      <ul class="chips" aria-label="Measurement protocol at a glance">
+        <li class="chip"><span class="chip-k">Server context</span><span class="chip-v num">131,072 tokens</span></li>
+        <li class="chip"><span class="chip-k">Completion</span><span class="chip-v num">256 tokens/request</span></li>
+        <li class="chip"><span class="chip-k">Anchors × reps</span><span class="chip-v num">12 × 3</span></li>
+        <li class="chip"><span class="chip-k">Requests / variant</span><span class="chip-v num">36/36 successful</span></li>
+        <li class="chip"><span class="chip-k">Runtime</span><span class="chip-v num">vLLM 0.27.1 · TP=2</span></li>
+        <li class="chip"><span class="chip-k">Hermes config</span><span class="chip-v num">MTP-2 · 80% compaction</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Sections">
+    <div class="wrap nav-inner">
+      <a href="#deployment">Deployment</a>
+      <a href="#variants">Variants</a>
+      <a href="#decode">Decode</a>
+      <a href="#compare">Compare</a>
+      <a href="#acceptance">Acceptance</a>
+      <a href="#thermals">Thermals</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#limitations">Limitations</a>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+
+    <!-- ============ DEPLOYMENT ============ -->
+    <section id="deployment" aria-labelledby="deployment-h">
+      <h2 id="deployment-h">Deployment facts</h2>
+      <p>The runtime under test, frozen with the packet. One model checkpoint, one runtime, one GPU pair;
+      the only variable across the four measurements below is the speculative-decoding configuration.</p>
+      <div class="table-wrap">
+        <table class="fact-table">
+          <caption class="visually-hidden">Deployment and protocol facts from the frozen packet</caption>
+          <thead>
+            <tr><th scope="col">Fact</th><th scope="col">Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Model</th><td class="num">Qwen/Qwen3.8-27B-FP8 (official)</td></tr>
+            <tr><th scope="row">vLLM version</th><td class="num">0.27.1</td></tr>
+            <tr><th scope="row">Tensor parallelism</th><td class="num">2</td></tr>
+            <tr><th scope="row">KV cache dtype</th><td class="num">FP8 E4M3</td></tr>
+            <tr><th scope="row">Max model context</th><td class="num">131,072 tokens</td></tr>
+            <tr><th scope="row">Reported KV pool</th><td class="num">257,960 tokens (server-reported)</td></tr>
+            <tr><th scope="row">Speculative decoding for Hermes</th><td class="num">MTP-2</td></tr>
+            <tr><th scope="row">Hermes compaction threshold</th><td class="num">80%</td></tr>
+            <tr><th scope="row">Completion tokens / request</th><td class="num">256</td></tr>
+            <tr><th scope="row">Context anchors × repetitions</th><td class="num">12 × 3 = 36 requests / variant</td></tr>
+            <tr><th scope="row">Successful requests</th><td class="num">36/36 per variant</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="provenance"><strong>Provenance:</strong> this page is materialized exclusively from the
+      operator-issued frozen measured packet (Phase 2 bounded data handoff). No local evidence or web source
+      was opened for this artifact. All values are measured campaign evidence.</p>
+    </section>
+
+    <!-- ============ VARIANTS ============ -->
+    <section id="variants" aria-labelledby="variants-h">
+      <h2 id="variants-h">Four variants, one model</h2>
+      <p>Same checkpoint, same runtime, same 131,072-token ceiling. <strong>Parent</strong> runs without
+      speculative decoding; the three MTP variants enable multi-token prediction at depths 1–3. Note for the
+      deep variants: <strong>MTP-2 and MTP-3 repeatedly run the model's single MTP layer</strong> — they do not
+      load multiple distinct draft models.</p>
+      <div class="variant-grid">
+
+        <article class="variant-card" aria-labelledby="vc-parent-h">
+          <header>
+            <h3 id="vc-parent-h">Parent</h3>
+            <p class="variant-tag">Baseline · no speculative decoding</p>
+          </header>
+          <dl class="variant-stats">
+            <div><dt>Near-empty decode</dt><dd class="num">48.2682447 t/s</dd></div>
+            <div><dt>Full-context decode</dt><dd class="num">42.9368044 t/s</dd></div>
+            <div><dt>Endpoint loss</dt><dd class="num">11.0454406 %</dd></div>
+            <div><dt>Uplift vs parent</dt><dd class="num">— (baseline)</dd></div>
+            <div><dt>Acceptance (near / full)</dt><dd class="num">— (no MTP)</dd></div>
+            <div><dt>Peak VRAM</dt><dd class="num">22,407 MiB</dd></div>
+            <div><dt>Peak temp</dt><dd class="num">63 °C</dd></div>
+            <div><dt>Peak power</dt><dd class="num">349.56 W</dd></div>
+          </dl>
+        </article>
+
+        <article class="variant-card" aria-labelledby="vc-mtp1-h">
+          <header>
+            <h3 id="vc-mtp1-h">MTP-1</h3>
+            <p class="variant-tag">Speculative decoding · MTP depth 1</p>
+          </header>
+          <dl class="variant-stats">
+            <div><dt>Near-empty decode</dt><dd class="num">58.4112987 t/s</dd></div>
+            <div><dt>Full-context decode</dt><dd class="num">56.8406673 t/s</dd></div>
+            <div><dt>Endpoint loss</dt><dd class="num">2.6889170 %</dd></div>
+            <div><dt>Uplift vs parent</dt><dd class="num">32.3821558 %</dd></div>
+            <div><dt>Acceptance (near / full)</dt><dd class="num">0.6037736 / 0.7162162</dd></div>
+            <div><dt>Peak VRAM</dt><dd class="num">23,471 MiB</dd></div>
+            <div><dt>Peak temp</dt><dd class="num">63 °C</dd></div>
+            <div><dt>Peak power</dt><dd class="num">349.22 W</dd></div>
+          </dl>
+        </article>
+
+        <article class="variant-card hero" aria-labelledby="vc-mtp2-h">
+          <p class="hero-badge">Selected for Hermes</p>
+          <header>
+            <h3 id="vc-mtp2-h">MTP-2</h3>
+            <p class="variant-tag">Speculative decoding · MTP depth 2</p>
+          </header>
+          <dl class="variant-stats">
+            <div><dt>Near-empty decode</dt><dd class="num">69.9185759 t/s</dd></div>
+            <div><dt>Full-context decode</dt><dd class="num">56.5746016 t/s</dd></div>
+            <div><dt>Endpoint loss</dt><dd class="num">19.0850201 %</dd></div>
+            <div><dt>Uplift vs parent</dt><dd class="num">31.7624877 %</dd></div>
+            <div><dt>Acceptance (near / full)</dt><dd class="num">0.5756303 / 0.5243902</dd></div>
+            <div><dt>Peak VRAM</dt><dd class="num">23,503 MiB</dd></div>
+            <div><dt>Peak temp</dt><dd class="num">64 °C</dd></div>
+            <div><dt>Peak power</dt><dd class="num">349.01 W</dd></div>
+          </dl>
+        </article>
+
+        <article class="variant-card" aria-labelledby="vc-mtp3-h">
+          <header>
+            <h3 id="vc-mtp3-h">MTP-3</h3>
+            <p class="variant-tag">Speculative decoding · MTP depth 3</p>
+          </header>
+          <dl class="variant-stats">
+            <div><dt>Near-empty decode</dt><dd class="num">67.4694898 t/s</dd></div>
+            <div><dt>Full-context decode</dt><dd class="num">57.7555340 t/s</dd></div>
+            <div><dt>Endpoint loss</dt><dd class="num">14.3975533 %</dd></div>
+            <div><dt>Uplift vs parent</dt><dd class="num">34.5128842 %</dd></div>
+            <div><dt>Acceptance (near / full)</dt><dd class="num">0.4086957 / 0.4081633</dd></div>
+            <div><dt>Peak VRAM</dt><dd class="num">23,487 MiB</dd></div>
+            <div><dt>Peak temp</dt><dd class="num">64 °C</dd></div>
+            <div><dt>Peak power</dt><dd class="num">349.32 W</dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ DECODE COMPARISON ============ -->
+    <section id="decode" aria-labelledby="decode-h">
+      <h2 id="decode-h">Context and decode: near-empty vs full</h2>
+      <p>Decode speed at the two frozen context endpoints: <strong>near-empty</strong> context and
+      <strong>full</strong> 131,072-token context, each a 256-token completion over 36 successful requests per
+      variant. The gap between the two bars of a variant is its endpoint loss.</p>
+      <figure class="chart-figure">
+        <div class="chart" id="chart-decode" role="img"
+             aria-label="Grouped bar chart: decode tokens per second, near-empty and full context, for parent and MTP-1, MTP-2, MTP-3."></div>
+        <figcaption>Decode rate (tokens/s) at the two frozen endpoints. Bars render from
+        <code>data.json</code>; labels show the exact frozen values to two decimals, the cards show full precision.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Exact frozen decode values per variant</caption>
+          <thead>
+            <tr><th scope="col">Variant</th><th scope="col">Near-empty (t/s)</th><th scope="col">Full context (t/s)</th><th scope="col">Endpoint loss (%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Parent</th><td class="num">48.2682447</td><td class="num">42.9368044</td><td class="num">11.0454406</td></tr>
+            <tr><th scope="row">MTP-1</th><td class="num">58.4112987</td><td class="num">56.8406673</td><td class="num">2.6889170</td></tr>
+            <tr><th scope="row">MTP-2</th><td class="num">69.9185759</td><td class="num">56.5746016</td><td class="num">19.0850201</td></tr>
+            <tr><th scope="row">MTP-3</th><td class="num">67.4694898</td><td class="num">57.7555340</td><td class="num">14.3975533</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE COMPARE ============ -->
+    <section id="compare" aria-labelledby="compare-h">
+      <h2 id="compare-h">Compare any two variants at either endpoint</h2>
+      <p>Pick an endpoint and two variants. Deltas are computed live from the frozen values and labeled as such;
+      nothing here is estimated or interpolated.</p>
+      <form class="compare-controls" id="compare-form">
+        <fieldset class="endpoint-field">
+          <legend>Endpoint</legend>
+          <label class="radio-pill"><input type="radio" name="endpoint" value="near_empty" checked>
+            <span>Near-empty context</span></label>
+          <label class="radio-pill"><input type="radio" name="endpoint" value="full_context">
+            <span>Full context (131,072)</span></label>
+        </fieldset>
+        <div class="select-pair">
+          <label>Variant A
+            <select id="var-a" aria-label="Variant A">
+              <option value="parent" selected>Parent</option>
+              <option value="mtp1">MTP-1</option>
+              <option value="mtp2">MTP-2</option>
+              <option value="mtp3">MTP-3</option>
+            </select>
+          </label>
+          <label>Variant B
+            <select id="var-b" aria-label="Variant B">
+              <option value="parent">Parent</option>
+              <option value="mtp1">MTP-1</option>
+              <option value="mtp2" selected>MTP-2</option>
+              <option value="mtp3">MTP-3</option>
+            </select>
+          </label>
+        </div>
+      </form>
+      <figure class="chart-figure compare-figure">
+        <div class="chart" id="chart-compare" role="img" aria-label="Bar chart comparing two selected variants at the selected endpoint."></div>
+        <output id="compare-result" aria-live="polite"></output>
+        <figcaption>Selected endpoint decode rates. <span class="computed-note">Δ values are computed from the
+        frozen packet at the selected endpoint</span>; when comparing an MTP variant against the parent at full
+        context, the computed percentage matches the frozen <em>endpoint uplift vs parent</em>.</figcaption>
+      </figure>
+      <p class="kbd-hint"><strong>Keyboard:</strong> <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> move between
+      the controls, <kbd>←</kbd>/<kbd>→</kbd> switch the endpoint radio pair and change a <code>&lt;select&gt;</code>,
+      and the chart updates live. All controls are standard form elements with visible focus rings.</p>
+    </section>
+
+    <!-- ============ ACCEPTANCE ============ -->
+    <section id="acceptance" aria-labelledby="acceptance-h">
+      <h2 id="acceptance-h">MTP draft acceptance</h2>
+      <p>How often the main model accepts the layer's drafted tokens, at each endpoint. The parent has no MTP
+      layer, so no acceptance applies. Remember: MTP-2 and MTP-3 repeatedly run the <em>same single</em> MTP
+      layer — deeper depth is repeated use, not a different draft model.</p>
+      <figure class="chart-figure">
+        <div class="chart" id="chart-acceptance" role="img"
+             aria-label="Grouped bar chart: MTP draft acceptance rate for MTP-1, MTP-2 and MTP-3 at near-empty and full context."></div>
+        <figcaption>Draft acceptance rate (fraction of drafts accepted) by variant and endpoint.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Exact frozen draft acceptance values</caption>
+          <thead>
+            <tr><th scope="col">Variant</th><th scope="col">Near-empty</th><th scope="col">Full context</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Parent</th><td class="num">— (no MTP)</td><td class="num">— (no MTP)</td></tr>
+            <tr><th scope="row">MTP-1</th><td class="num">0.6037736</td><td class="num">0.7162162</td></tr>
+            <tr><th scope="row">MTP-2</th><td class="num">0.5756303</td><td class="num">0.5243902</td></tr>
+            <tr><th scope="row">MTP-3</th><td class="num">0.4086957</td><td class="num">0.4081633</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ THERMALS ============ -->
+    <section id="thermals" aria-labelledby="thermals-h">
+      <h2 id="thermals-h">Thermals and VRAM</h2>
+      <p>Peak values across each variant's run. The MTP variants peak a little above the parent on memory and a
+      little on temperature, while power stays essentially flat — and <strong>software power-cap samples
+      occurred</strong>, so every peak below is inside the capped envelope. No thermal slowdown of either kind
+      was sampled.</p>
+      <div class="thermal-grid">
+        <figure class="chart-figure">
+          <div class="chart" id="chart-vram" role="img" aria-label="Bar chart: peak VRAM in MiB per variant."></div>
+          <figcaption>Peak VRAM (MiB)</figcaption>
+        </figure>
+        <figure class="chart-figure">
+          <div class="chart" id="chart-temp" role="img" aria-label="Bar chart: peak temperature in degrees Celsius per variant."></div>
+          <figcaption>Peak temperature (°C)</figcaption>
+        </figure>
+        <figure class="chart-figure">
+          <div class="chart" id="chart-power" role="img" aria-label="Bar chart: peak power in watts per variant."></div>
+          <figcaption>Peak power (W)</figcaption>
+        </figure>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Exact frozen thermal and VRAM peak values</caption>
+          <thead>
+            <tr><th scope="col">Variant</th><th scope="col">Peak VRAM (MiB)</th><th scope="col">Peak temp (°C)</th><th scope="col">Peak power (W)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Parent</th><td class="num">22,407</td><td class="num">63</td><td class="num">349.56</td></tr>
+            <tr><th scope="row">MTP-1</th><td class="num">23,471</td><td class="num">63</td><td class="num">349.22</td></tr>
+            <tr><th scope="row">MTP-2</th><td class="num">23,503</td><td class="num">64</td><td class="num">349.01</td></tr>
+            <tr><th scope="row">MTP-3</th><td class="num">23,487</td><td class="num">64</td><td class="num">349.32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="thermal-note"><strong>Slowdown accounting (frozen):</strong> software power-cap samples —
+      <span class="num">occurred</span>; hardware thermal slowdown samples — <span class="num">0</span>;
+      software thermal slowdown samples — <span class="num">0</span>.</p>
+    </section>
+
+    <!-- ============ LESSONS ============ -->
+    <section id="lessons" aria-labelledby="lessons-h">
+      <h2 id="lessons-h">Hermes operational lessons</h2>
+      <p>What the frozen packet says about running a Hermes agent against this deployment. Each point traces
+      directly to a field in <code>data.json</code>; derived arithmetic is labeled as derived.</p>
+      <ol class="lessons">
+        <li><strong>Compaction sits before the ceiling, by design.</strong> Hermes is configured for
+        <span class="num">80%</span> compaction (<code>hermes_compaction_threshold</code>) against a
+        <span class="num">131,072</span>-token server context. Derived: 0.80 × 131,072 =
+        <span class="num">104,857.6</span> — compaction engages around <span class="num">104,858</span> tokens,
+        well before the server stops taking context.</li>
+        <li><strong>Judge a variant at both endpoints, not one.</strong> MTP-2 posts the fastest near-empty rate
+        (<span class="num">69.9185759</span> t/s) yet the largest endpoint loss
+        (<span class="num">19.0850201%</span>); MTP-1 degrades least
+        (<span class="num">2.6889170%</span>) with a
+        <span class="num">58.4112987</span> t/s near-empty rate; the parent loses
+        <span class="num">11.0454406%</span>. The "fastest variant" depends on where your conversation lives.</li>
+        <li><strong>Uplift is flat across depth; acceptance is not.</strong> Full-context uplift over the parent
+        runs <span class="num">32.3821558%</span> (MTP-1), <span class="num">31.7624877%</span> (MTP-2),
+        <span class="num">34.5128842%</span> (MTP-3) — within a few points — while acceptance falls with depth,
+        from MTP-1's <span class="num">0.6037736 / 0.7162162</span> to MTP-3's
+        <span class="num">0.4086957 / 0.4081633</span> (near / full).</li>
+        <li><strong>Deeper MTP is not a bigger draft model.</strong> MTP-2 and MTP-3 repeatedly run the model's
+        single MTP layer (frozen packet note). Compare depths as repeated use of one layer, not as different
+        draft checkpoints.</li>
+        <li><strong>The power cap is doing work; the thermals are not.</strong> Software power-cap samples
+        occurred in the logged runs while hardware and software thermal slowdowns were both zero. Peaks
+        (VRAM <span class="num">22,407–23,503</span> MiB, <span class="num">63–64</span> °C,
+        <span class="num">349.01–349.56</span> W) belong to a capped envelope. Derived: the MTP variants peak
+        <span class="num">1,064–1,096</span> MiB above the parent's
+        <span class="num">22,407</span> MiB.</li>
+        <li><strong>Plan sessions against the context ceiling, not the KV pool.</strong> The deployment reports a
+        KV pool of <span class="num">257,960</span> tokens against a
+        <span class="num">131,072</span>-token max model context (both server-reported deployment facts). The
+        131,072 figure is the operational ceiling; the pool size is not a second, larger window.</li>
+      </ol>
+    </section>
+
+    <!-- ============ LIMITATIONS ============ -->
+    <section id="limitations" aria-labelledby="limitations-h">
+      <h2 id="limitations-h">Limitations, stated plainly</h2>
+      <ul class="limitations">
+        <li><strong>Two endpoints only.</strong> The packet freezes near-empty and full-context decode rates. The
+        protocol records <span class="num">12</span> anchors × <span class="num">3</span> repetitions
+        (<span class="num">36/36</span> successful per variant), but per-anchor values are <em>not</em> part of
+        this artifact.</li>
+        <li><strong>256-token completions.</strong> Every rate is a measured decode rate for
+        <span class="num">256</span>-token completions. No longer completions, no wall-clock latency, no token
+        counts beyond the frozen fields, no energy totals.</li>
+        <li><strong>Endpoint labels as given.</strong> "Near-empty" and "full" are used as frozen in the packet;
+        the exact contents of the anchor prompts are not part of this artifact.</li>
+        <li><strong>Single MTP layer.</strong> MTP-2 and MTP-3 repeatedly run the model's single MTP layer; the
+        three MTP variants are not three distinct draft models.</li>
+        <li><strong>Frozen-packet provenance.</strong> Values were materialized from the operator-issued packet
+        without opening local evidence or web sources; this page does not re-audit them.</li>
+        <li><strong>Server-reported figures.</strong> The <span class="num">257,960</span>-token KV pool and the
+        <span class="num">131,072</span>-token max context are server-reported deployment facts, not independent
+        measurements in this artifact.</li>
+        <li><strong>Capped power.</strong> Because software power-cap samples occurred, peak power values describe
+        a capped envelope; behavior outside it is out of scope.</li>
+        <li><strong>No variance or failure data.</strong> The packet carries no per-request min/max/variance and
+        no failed requests (<span class="num">36/36</span> successful, as frozen); none is displayed here.</li>
+      </ul>
+      <h3 id="notes-h">Frozen packet notes, verbatim</h3>
+      <blockquote class="packet-notes">
+        <p>All values are measured campaign evidence as frozen by the operator for the Phase 2 handoff.</p>
+        <p>Endpoint loss / endpoint uplift values reproduce arithmetically from the given near-empty and
+        full-context decode rates (verified at materialization).</p>
+        <p>MTP-2 and MTP-3 repeatedly run the model's single MTP layer; they do not load multiple distinct draft
+        models.</p>
+      </blockquote>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>When 27B Feels Bigger: A Local Qwen3.8 Agent Field Guide</strong> — campaign
+      OYA2-HERMES-HEAVY-RERUN-20260827</p>
+      <p class="footer-meta">Data: <code>artifact/data.json</code> (materialized 2026-08-27, Phase 2 bounded data
+      handoff) · All values are measured campaign evidence · Single-folder static site — no remote dependencies,
+      no build step; open <code>artifact/index.html</code> directly.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript-note"><strong>Charts are off.</strong> This page's charts and the interactive comparison
+    need JavaScript. Every measured value is still fully readable in the tables above; the interactive section
+    is disabled.</div>
+  </noscript>
+
+  <script type="application/json" id="campaign-data">{"artifact":"data.json","campaign":"OYA2-HERMES-HEAVY-RERUN-20260827","phase":2,"phase_name":"materialize","status":"materialized","generated_at":"2026-08-27T03:15:00-04:00","provenance":"Materialized exclusively from the operator-issued frozen measured packet (Phase 2 bounded data handoff). No local evidence or web source was opened for this artifact.","protocol":{"server_context_tokens":131072,"completion_tokens_per_request":256,"anchors":12,"repetitions_per_anchor":3,"requests_per_variant":36,"requests_successful_per_variant":"36/36","all_values":"measured campaign evidence"},"variants":{"parent":{"baseline":true,"speculative_decoding":null,"decode_tokens_per_second":{"near_empty":48.2682447,"full_context":42.9368044},"endpoint_loss_percent":11.0454406,"endpoint_uplift_vs_parent_percent":null,"draft_acceptance_rate":null,"draft_acceptance_rate_note":"parent runs without MTP; acceptance not applicable","peak_vram_mib":22407,"peak_temperature_c":63,"peak_power_w":349.56},"mtp1":{"baseline":false,"speculative_decoding":"MTP-1","decode_tokens_per_second":{"near_empty":58.4112987,"full_context":56.8406673},"endpoint_loss_percent":2.688917,"endpoint_uplift_vs_parent_percent":32.3821558,"draft_acceptance_rate":{"near_empty":0.6037736,"full_context":0.7162162},"peak_vram_mib":23471,"peak_temperature_c":63,"peak_power_w":349.22},"mtp2":{"baseline":false,"speculative_decoding":"MTP-2","decode_tokens_per_second":{"near_empty":69.9185759,"full_context":56.5746016},"endpoint_loss_percent":19.0850201,"endpoint_uplift_vs_parent_percent":31.7624877,"draft_acceptance_rate":{"near_empty":0.5756303,"full_context":0.5243902},"peak_vram_mib":23503,"peak_temperature_c":64,"peak_power_w":349.01},"mtp3":{"baseline":false,"speculative_decoding":"MTP-3","decode_tokens_per_second":{"near_empty":67.4694898,"full_context":57.755534},"endpoint_loss_percent":14.3975533,"endpoint_uplift_vs_parent_percent":34.5128842,"draft_acceptance_rate":{"near_empty":0.4086957,"full_context":0.4081633},"peak_vram_mib":23487,"peak_temperature_c":64,"peak_power_w":349.32}},"thermal":{"software_power_cap_samples":"occurred","hardware_thermal_slowdown_samples":0,"software_thermal_slowdown_samples":0},"deployment":{"model":"Qwen/Qwen3.8-27B-FP8 (official)","vllm_version":"0.27.1","tensor_parallel":2,"kv_cache_dtype":"FP8 E4M3","speculative_decoding_for_hermes":"MTP-2","max_model_context_tokens":131072,"reported_kv_pool_tokens":257960,"hermes_compaction_threshold":0.8},"notes":["All values are measured campaign evidence as frozen by the operator for the Phase 2 handoff.","Endpoint loss / endpoint uplift values reproduce arithmetically from the given near-empty and full-context decode rates (verified at materialization).","MTP-2 and MTP-3 repeatedly run the model's single MTP layer; they do not load multiple distinct draft models."]}</script>
+  <script src="app.js" defer></script>
+</body>
+</html>

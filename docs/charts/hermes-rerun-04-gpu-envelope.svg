@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570" role="img" aria-labelledby="title desc">
+  <title id="title">Dual RTX 3090 campaign envelope</title>
+  <desc id="desc">Both GPUs peaked at full utilization. Peak temperatures were 64 and 63 Celsius with roughly 966 MiB free at the tightest point.</desc>
+  <rect width="1100" height="570" rx="24" fill="#f3ecdf"/>
+  <text x="54" y="62" font-family="system-ui,sans-serif" font-size="31" font-weight="800" fill="#17263f">The dual-3090 deployment stayed inside its envelope</text>
+  <text x="54" y="91" font-family="system-ui,sans-serif" font-size="16" fill="#5f6570">Three-hour agent campaign · TP=2 · FP8 KV · vision · MTP-2</text>
+  <g font-family="system-ui,sans-serif">
+    <rect x="54" y="128" width="476" height="332" rx="18" fill="#17263f"/>
+    <text x="82" y="170" font-size="23" font-weight="800" fill="#fff">GPU 0 · RTX 3090 FE</text>
+    <text x="82" y="225" font-size="14" font-weight="750" fill="#b9c6d5">PEAK TEMPERATURE</text><text x="82" y="266" font-size="36" font-weight="850" fill="#fff">64°C</text>
+    <text x="292" y="225" font-size="14" font-weight="750" fill="#b9c6d5">PEAK POWER</text><text x="292" y="266" font-size="36" font-weight="850" fill="#fff">349.56 W</text>
+    <text x="82" y="326" font-size="14" font-weight="750" fill="#b9c6d5">PEAK ALLOCATED</text><text x="82" y="367" font-size="31" font-weight="850" fill="#fff">23,159 MiB</text>
+    <text x="292" y="326" font-size="14" font-weight="750" fill="#b9c6d5">MINIMUM FREE</text><text x="292" y="367" font-size="31" font-weight="850" fill="#fff">968 MiB</text>
+    <text x="82" y="422" font-size="15" fill="#d8e0e9">100% peak utilization · no hardware thermal slowdown</text>
+    <rect x="570" y="128" width="476" height="332" rx="18" fill="#496986"/>
+    <text x="598" y="170" font-size="23" font-weight="800" fill="#fff">GPU 1 · RTX 3090 FE</text>
+    <text x="598" y="225" font-size="14" font-weight="750" fill="#d8e0e9">PEAK TEMPERATURE</text><text x="598" y="266" font-size="36" font-weight="850" fill="#fff">63°C</text>
+    <text x="808" y="225" font-size="14" font-weight="750" fill="#d8e0e9">PEAK POWER</text><text x="808" y="266" font-size="36" font-weight="850" fill="#fff">348.99 W</text>
+    <text x="598" y="326" font-size="14" font-weight="750" fill="#d8e0e9">PEAK ALLOCATED</text><text x="598" y="367" font-size="31" font-weight="850" fill="#fff">23,161 MiB</text>
+    <text x="808" y="326" font-size="14" font-weight="750" fill="#d8e0e9">MINIMUM FREE</text><text x="808" y="367" font-size="31" font-weight="850" fill="#fff">966 MiB</text>
+    <text x="598" y="422" font-size="15" fill="#edf2f7">100% peak utilization · no hardware thermal slowdown</text>
+    <rect x="54" y="492" width="992" height="48" rx="12" fill="#faf6ee" stroke="#cfc4b4"/>
+    <text x="78" y="522" font-size="16" font-weight="750" fill="#17263f">Cleanup verified: 6 MiB allocated and 0% utilization on each GPU.</text>
+  </g>
+</svg>

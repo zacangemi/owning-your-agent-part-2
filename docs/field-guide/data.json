@@ -1,0 +1,106 @@
+{
+  "artifact": "data.json",
+  "campaign": "OYA2-HERMES-HEAVY-RERUN-20260827",
+  "phase": 2,
+  "phase_name": "materialize",
+  "status": "materialized",
+  "generated_at": "2026-08-27T03:15:00-04:00",
+  "provenance": "Materialized exclusively from the operator-issued frozen measured packet (Phase 2 bounded data handoff). No local evidence or web source was opened for this artifact.",
+  "protocol": {
+    "server_context_tokens": 131072,
+    "completion_tokens_per_request": 256,
+    "anchors": 12,
+    "repetitions_per_anchor": 3,
+    "requests_per_variant": 36,
+    "requests_successful_per_variant": "36/36",
+    "all_values": "measured campaign evidence"
+  },
+  "variants": {
+    "parent": {
+      "baseline": true,
+      "speculative_decoding": null,
+      "decode_tokens_per_second": {
+        "near_empty": 48.2682447,
+        "full_context": 42.9368044
+      },
+      "endpoint_loss_percent": 11.0454406,
+      "endpoint_uplift_vs_parent_percent": null,
+      "draft_acceptance_rate": null,
+      "draft_acceptance_rate_note": "parent runs without MTP; acceptance not applicable",
+      "peak_vram_mib": 22407,
+      "peak_temperature_c": 63,
+      "peak_power_w": 349.56
+    },
+    "mtp1": {
+      "baseline": false,
+      "speculative_decoding": "MTP-1",
+      "decode_tokens_per_second": {
+        "near_empty": 58.4112987,
+        "full_context": 56.8406673
+      },
+      "endpoint_loss_percent": 2.6889170,
+      "endpoint_uplift_vs_parent_percent": 32.3821558,
+      "draft_acceptance_rate": {
+        "near_empty": 0.6037736,
+        "full_context": 0.7162162
+      },
+      "peak_vram_mib": 23471,
+      "peak_temperature_c": 63,
+      "peak_power_w": 349.22
+    },
+    "mtp2": {
+      "baseline": false,
+      "speculative_decoding": "MTP-2",
+      "decode_tokens_per_second": {
+        "near_empty": 69.9185759,
+        "full_context": 56.5746016
+      },
+      "endpoint_loss_percent": 19.0850201,
+      "endpoint_uplift_vs_parent_percent": 31.7624877,
+      "draft_acceptance_rate": {
+        "near_empty": 0.5756303,
+        "full_context": 0.5243902
+      },
+      "peak_vram_mib": 23503,
+      "peak_temperature_c": 64,
+      "peak_power_w": 349.01
+    },
+    "mtp3": {
+      "baseline": false,
+      "speculative_decoding": "MTP-3",
+      "decode_tokens_per_second": {
+        "near_empty": 67.4694898,
+        "full_context": 57.7555340
+      },
+      "endpoint_loss_percent": 14.3975533,
+      "endpoint_uplift_vs_parent_percent": 34.5128842,
+      "draft_acceptance_rate": {
+        "near_empty": 0.4086957,
+        "full_context": 0.4081633
+      },
+      "peak_vram_mib": 23487,
+      "peak_temperature_c": 64,
+      "peak_power_w": 349.32
+    }
+  },
+  "thermal": {
+    "software_power_cap_samples": "occurred",
+    "hardware_thermal_slowdown_samples": 0,
+    "software_thermal_slowdown_samples": 0
+  },
+  "deployment": {
+    "model": "Qwen/Qwen3.8-27B-FP8 (official)",
+    "vllm_version": "0.27.1",
+    "tensor_parallel": 2,
+    "kv_cache_dtype": "FP8 E4M3",
+    "speculative_decoding_for_hermes": "MTP-2",
+    "max_model_context_tokens": 131072,
+    "reported_kv_pool_tokens": 257960,
+    "hermes_compaction_threshold": 0.80
+  },
+  "notes": [
+    "All values are measured campaign evidence as frozen by the operator for the Phase 2 handoff.",
+    "Endpoint loss / endpoint uplift values reproduce arithmetically from the given near-empty and full-context decode rates (verified at materialization).",
+    "MTP-2 and MTP-3 repeatedly run the model's single MTP layer; they do not load multiple distinct draft models."
+  ]
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="540" viewBox="0 0 1040 540" role="img" aria-labelledby="title desc">
+<title id="title">Peak thermals and power during each arm</title>
+<desc id="desc">Maximum of the two GPUs from 1 Hz telemetry. Every arm reached 100% GPU utilization.</desc>
+<style>text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.title{font-size:24px;font-weight:750;fill:#172033}.subtitle{font-size:13px;fill:#667085}.axis{font-size:11px;fill:#667085}.label{font-size:12px;font-weight:650;fill:#172033}.value{font-size:12px;font-weight:750;fill:#172033}.note{font-size:11px;fill:#667085}.legend{font-size:11px;fill:#344054}</style>
+<rect width="1040" height="540" rx="18" fill="#fbf7ed"/>
+<text x="34" y="42" class="title">Peak thermals and power during each arm</text>
+<text x="34" y="66" class="subtitle">Maximum of the two GPUs from 1 Hz telemetry. Every arm reached 100% GPU utilization.</text>
+<line x1="85" y1="415.0" x2="485" y2="415.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="75" y="419.0" text-anchor="end" class="axis">30°C</text>
+<line x1="85" y1="315.0" x2="485" y2="315.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="75" y="319.0" text-anchor="end" class="axis">40°C</text>
+<line x1="85" y1="215.0" x2="485" y2="215.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="75" y="219.0" text-anchor="end" class="axis">50°C</text>
+<line x1="85" y1="115.0" x2="485" y2="115.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="75" y="119.0" text-anchor="end" class="axis">60°C</text>
+<line x1="585" y1="415.0" x2="985" y2="415.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="575" y="419.0" text-anchor="end" class="axis">300W</text>
+<line x1="585" y1="315.0" x2="985" y2="315.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="575" y="319.0" text-anchor="end" class="axis">320W</text>
+<line x1="585" y1="215.0" x2="985" y2="215.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="575" y="219.0" text-anchor="end" class="axis">340W</text>
+<line x1="585" y1="115.0" x2="985" y2="115.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="575" y="119.0" text-anchor="end" class="axis">360W</text>
+<rect x="101.0" y="165.0" width="48" height="250.0" rx="6" fill="#64748b"/>
+<text x="125.0" y="158.0" text-anchor="middle" class="axis">55°</text>
+<text x="125.0" y="439" text-anchor="middle" class="axis">Parent</text>
+<rect x="601.0" y="168.8" width="48" height="246.2" rx="6" fill="#64748b"/>
+<text x="625.0" y="161.8" text-anchor="middle" class="axis">349W</text>
+<text x="625.0" y="439" text-anchor="middle" class="axis">Parent</text>
+<rect x="181.0" y="145.0" width="48" height="270.0" rx="6" fill="#0ea5e9"/>
+<text x="205.0" y="138.0" text-anchor="middle" class="axis">57°</text>
+<text x="205.0" y="439" text-anchor="middle" class="axis">MTP-1</text>
+<rect x="681.0" y="171.2" width="48" height="243.8" rx="6" fill="#0ea5e9"/>
+<text x="705.0" y="164.2" text-anchor="middle" class="axis">349W</text>
+<text x="705.0" y="439" text-anchor="middle" class="axis">MTP-1</text>
+<rect x="261.0" y="145.0" width="48" height="270.0" rx="6" fill="#2563eb"/>
+<text x="285.0" y="138.0" text-anchor="middle" class="axis">57°</text>
+<text x="285.0" y="439" text-anchor="middle" class="axis">MTP-2</text>
+<rect x="761.0" y="175.3" width="48" height="239.7" rx="6" fill="#2563eb"/>
+<text x="785.0" y="168.3" text-anchor="middle" class="axis">348W</text>
+<text x="785.0" y="439" text-anchor="middle" class="axis">MTP-2</text>
+<rect x="341.0" y="135.0" width="48" height="280.0" rx="6" fill="#7c3aed"/>
+<text x="365.0" y="128.0" text-anchor="middle" class="axis">58°</text>
+<text x="365.0" y="439" text-anchor="middle" class="axis">MTP-3</text>
+<rect x="841.0" y="172.2" width="48" height="242.8" rx="6" fill="#7c3aed"/>
+<text x="865.0" y="165.2" text-anchor="middle" class="axis">349W</text>
+<text x="865.0" y="439" text-anchor="middle" class="axis">MTP-3</text>
+<rect x="421.0" y="195.0" width="48" height="220.0" rx="6" fill="#ea580c"/>
+<text x="445.0" y="188.0" text-anchor="middle" class="axis">52°</text>
+<text x="445.0" y="439" text-anchor="middle" class="axis">DFlash2-7</text>
+<rect x="921.0" y="173.8" width="48" height="241.2" rx="6" fill="#ea580c"/>
+<text x="945.0" y="166.8" text-anchor="middle" class="axis">348W</text>
+<text x="945.0" y="439" text-anchor="middle" class="axis">DFlash2-7</text>
+<text x="285.0" y="92" text-anchor="middle" class="label">Peak temperature</text>
+<text x="785.0" y="92" text-anchor="middle" class="label">Peak board power</text>
+<rect x="34" y="462" width="972" height="46" rx="9" fill="#fff4d8" stroke="#e7c66b"/>
+<text x="50" y="490" class="note">MTP-3 logged 3 software-thermal-slowdown samples. Core temperatures stayed low (≤58°C), so a longer heat-soak test is needed to classify them.</text>
+</svg>

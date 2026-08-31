@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.orig
+*.log
+.DS_Store
+
+# Credentials, rotating OAuth state, health snapshots, and local state.
+whoop_client.json
+whoop_tokens.json
+whoop_snapshot.json
+morning_brief_state.json
+
+# Private runtime output and source evidence are intentionally excluded.
+runtime-logs/
+runs/
+results/
+campaigns/
+exports/
+screenshots/
+Telegram Screenshots/

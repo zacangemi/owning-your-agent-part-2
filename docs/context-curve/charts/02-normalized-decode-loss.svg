@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+<style>
+text{font-family:Inter,Arial,sans-serif;fill:#243041}
+.title{font-size:30px;font-weight:800}
+.subtitle{font-size:15px;fill:#667085}
+.axis{font-size:12px;fill:#667085}
+.label{font-size:14px;font-weight:700}
+.small{font-size:12px;fill:#667085}
+.value{font-size:20px;font-weight:800}
+</style>
+<rect width="100%" height="100%" rx="24" fill="#f6f0e4"/>
+<rect x="24" y="24" width="1232" height="712" rx="20" fill="#fffaf0" stroke="#d8cfbf"/>
+<text x="56" y="70" class="title">How much of shallow-context decode survives?</text>
+<text x="56" y="98" class="subtitle">Each arm is normalized to its own 512-token anchor; speculative curves also reflect changing draft acceptance</text>
+<line x1="72.0" y1="636.0" x2="922.0" y2="636.0" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="640.0" text-anchor="end" class="axis">75</text>
+<line x1="72.0" y1="564.6" x2="922.0" y2="564.6" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="568.6" text-anchor="end" class="axis">80</text>
+<line x1="72.0" y1="493.1" x2="922.0" y2="493.1" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="497.1" text-anchor="end" class="axis">85</text>
+<line x1="72.0" y1="421.7" x2="922.0" y2="421.7" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="425.7" text-anchor="end" class="axis">90</text>
+<line x1="72.0" y1="350.3" x2="922.0" y2="350.3" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="354.3" text-anchor="end" class="axis">95</text>
+<line x1="72.0" y1="278.9" x2="922.0" y2="278.9" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="282.9" text-anchor="end" class="axis">100</text>
+<line x1="72.0" y1="207.4" x2="922.0" y2="207.4" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="211.4" text-anchor="end" class="axis">105</text>
+<line x1="72.0" y1="136.0" x2="922.0" y2="136.0" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="140.0" text-anchor="end" class="axis">110</text>
+<line x1="72.0" y1="136.0" x2="72.0" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="72.0" y="660.0" text-anchor="middle" class="axis">0%</text>
+<line x1="284.5" y1="136.0" x2="284.5" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="284.5" y="660.0" text-anchor="middle" class="axis">25%</text>
+<line x1="497.0" y1="136.0" x2="497.0" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="497.0" y="660.0" text-anchor="middle" class="axis">50%</text>
+<line x1="709.5" y1="136.0" x2="709.5" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="709.5" y="660.0" text-anchor="middle" class="axis">75%</text>
+<line x1="922.0" y1="136.0" x2="922.0" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="922.0" y="660.0" text-anchor="middle" class="axis">100%</text>
+<line x1="794.5" y1="136.0" x2="794.5" y2="636.0" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="788.5" y="154.0" text-anchor="end" class="small" fill="#92400e">Hermes compaction target · 85%</text>
+<text x="497.0" y="688.0" text-anchor="middle" class="label">Terminal active context occupancy</text>
+<text x="20" y="386.0" text-anchor="middle" transform="rotate(-90 20 386.0)" class="label">Retained decode versus shallow anchor (%)</text>
+<line x1="72.0" y1="278.9" x2="922.0" y2="278.9" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 5"/>
+<polyline points="77.0,278.9 126.8,293.6 179.9,307.9 286.2,329.4 392.4,350.4 498.7,367.0 604.9,385.6 711.2,402.0 817.4,419.6 870.5,429.6 897.1,434.9 922.0,436.6" fill="none" stroke="#334155" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="278.9" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="126.8" cy="293.6" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="179.9" cy="307.9" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="286.2" cy="329.4" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="392.4" cy="350.4" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="498.7" cy="367.0" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="604.9" cy="385.6" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="711.2" cy="402.0" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="817.4" cy="419.6" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="870.5" cy="429.6" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="897.1" cy="434.9" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="922.0" cy="436.6" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<polyline points="77.0,278.9 126.8,256.0 179.9,230.6 286.2,275.0 392.4,316.8 498.7,323.2 604.9,292.4 711.2,377.8 817.4,373.8 870.5,375.9 897.1,354.3 922.0,317.3" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="278.9" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="126.8" cy="256.0" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="179.9" cy="230.6" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="286.2" cy="275.0" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="392.4" cy="316.8" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="498.7" cy="323.2" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="604.9" cy="292.4" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="711.2" cy="377.8" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="817.4" cy="373.8" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="870.5" cy="375.9" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="897.1" cy="354.3" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="922.0" cy="317.3" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<polyline points="77.0,278.9 126.8,285.9 179.9,315.9 286.2,299.5 392.4,406.2 498.7,409.7 604.9,505.1 711.2,447.9 817.4,521.1 870.5,475.5 897.1,561.3 922.0,551.5" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="278.9" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="126.8" cy="285.9" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="179.9" cy="315.9" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="286.2" cy="299.5" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="392.4" cy="406.2" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="498.7" cy="409.7" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="604.9" cy="505.1" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="711.2" cy="447.9" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="817.4" cy="521.1" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="870.5" cy="475.5" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="897.1" cy="561.3" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="922.0" cy="551.5" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<polyline points="77.0,278.9 126.8,205.9 179.9,198.7 286.2,227.0 392.4,335.1 498.7,336.5 604.9,348.9 711.2,385.9 817.4,346.8 870.5,446.6 897.1,537.1 922.0,484.5" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="278.9" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="126.8" cy="205.9" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="179.9" cy="198.7" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="286.2" cy="227.0" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="392.4" cy="335.1" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="498.7" cy="336.5" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="604.9" cy="348.9" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="711.2" cy="385.9" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="817.4" cy="346.8" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="870.5" cy="446.6" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="897.1" cy="537.1" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="922.0" cy="484.5" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<rect x="956.0" y="148.0" width="270" height="275" rx="16" fill="#f3eadb" stroke="#d8cfbf"/>
+<text x="976.0" y="180.0" class="label">Retained at full context</text>
+<circle cx="981.0" cy="215.0" r="6" fill="#334155"/>
+<text x="1000.0" y="220.0" class="label">Parent</text>
+<text x="1150.0" y="220.0" class="value">89.0%</text>
+<circle cx="981.0" cy="263.0" r="6" fill="#0284c7"/>
+<text x="1000.0" y="268.0" class="label">MTP-1</text>
+<text x="1150.0" y="268.0" class="value">97.3%</text>
+<circle cx="981.0" cy="311.0" r="6" fill="#7c3aed"/>
+<text x="1000.0" y="316.0" class="label">MTP-2</text>
+<text x="1150.0" y="316.0" class="value">80.9%</text>
+<circle cx="981.0" cy="359.0" r="6" fill="#ea580c"/>
+<text x="1000.0" y="364.0" class="label">MTP-3</text>
+<text x="1150.0" y="364.0" class="value">85.6%</text>
+<text x="72" y="704" class="small">Parent is the cleanest context-cost curve. MTP lines combine context cost with workload-specific acceptance changes.</text>
+</svg>

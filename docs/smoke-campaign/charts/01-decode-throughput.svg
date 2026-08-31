@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500" role="img" aria-labelledby="title desc">
+<title id="title">Fixed-work decode throughput</title>
+<desc id="desc">Median client-observed output rate across three identical 498-input / 256-output requests.</desc>
+<style>text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.title{font-size:24px;font-weight:750;fill:#172033}.subtitle{font-size:13px;fill:#667085}.axis{font-size:11px;fill:#667085}.label{font-size:12px;font-weight:650;fill:#172033}.value{font-size:12px;font-weight:750;fill:#172033}.note{font-size:11px;fill:#667085}.legend{font-size:11px;fill:#344054}</style>
+<rect width="980" height="500" rx="18" fill="#fbf7ed"/>
+<text x="34" y="42" class="title">Fixed-work decode throughput</text>
+<text x="34" y="66" class="subtitle">Median client-observed output rate across three identical 498-input / 256-output requests.</text>
+<line x1="110" y1="405.0" x2="930" y2="405.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="100" y="409.0" text-anchor="end" class="axis">0</text>
+<line x1="110" y1="345.0" x2="930" y2="345.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="100" y="349.0" text-anchor="end" class="axis">20</text>
+<line x1="110" y1="285.0" x2="930" y2="285.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="100" y="289.0" text-anchor="end" class="axis">40</text>
+<line x1="110" y1="225.0" x2="930" y2="225.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="100" y="229.0" text-anchor="end" class="axis">60</text>
+<line x1="110" y1="165.0" x2="930" y2="165.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="100" y="169.0" text-anchor="end" class="axis">80</text>
+<line x1="110" y1="105.0" x2="930" y2="105.0" stroke="#d8d1c4" stroke-width="1"/>
+<text x="100" y="109.0" text-anchor="end" class="axis">100</text>
+<rect x="159.2" y="260.1" width="105" height="144.9" rx="8" fill="#64748b"/>
+<text x="211.7" y="250.1" text-anchor="middle" class="value">48.30 t/s</text>
+<text x="211.7" y="429.0" text-anchor="middle" class="label">Parent</text>
+<text x="211.7" y="448.0" text-anchor="middle" class="axis">+0.0% vs parent</text>
+<rect x="313.3" y="219.0" width="105" height="186.0" rx="8" fill="#0ea5e9"/>
+<text x="365.8" y="209.0" text-anchor="middle" class="value">61.99 t/s</text>
+<text x="365.8" y="429.0" text-anchor="middle" class="label">MTP-1</text>
+<text x="365.8" y="448.0" text-anchor="middle" class="axis">+28.3% vs parent</text>
+<rect x="467.5" y="182.3" width="105" height="222.7" rx="8" fill="#2563eb"/>
+<text x="520.0" y="172.3" text-anchor="middle" class="value">74.23 t/s</text>
+<text x="520.0" y="429.0" text-anchor="middle" class="label">MTP-2</text>
+<text x="520.0" y="448.0" text-anchor="middle" class="axis">+53.7% vs parent</text>
+<rect x="621.7" y="160.6" width="105" height="244.4" rx="8" fill="#7c3aed"/>
+<text x="674.2" y="150.6" text-anchor="middle" class="value">81.48 t/s</text>
+<text x="674.2" y="429.0" text-anchor="middle" class="label">MTP-3</text>
+<text x="674.2" y="448.0" text-anchor="middle" class="axis">+68.7% vs parent</text>
+<rect x="775.8" y="127.9" width="105" height="277.1" rx="8" fill="#ea580c"/>
+<text x="828.3" y="117.9" text-anchor="middle" class="value">92.35 t/s</text>
+<text x="828.3" y="429.0" text-anchor="middle" class="label">DFlash2-7</text>
+<text x="828.3" y="448.0" text-anchor="middle" class="axis">+91.2% vs parent</text>
+<text x="34" y="466" class="note">DFlash2 is visually separated because it used a different vLLM build and a 0.96—not 0.92—GPU-memory cap.</text>
+</svg>

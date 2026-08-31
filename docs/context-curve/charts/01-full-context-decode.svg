@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+<style>
+text{font-family:Inter,Arial,sans-serif;fill:#243041}
+.title{font-size:30px;font-weight:800}
+.subtitle{font-size:15px;fill:#667085}
+.axis{font-size:12px;fill:#667085}
+.label{font-size:14px;font-weight:700}
+.small{font-size:12px;fill:#667085}
+.value{font-size:20px;font-weight:800}
+</style>
+<rect width="100%" height="100%" rx="24" fill="#f6f0e4"/>
+<rect x="24" y="24" width="1232" height="712" rx="20" fill="#fffaf0" stroke="#d8cfbf"/>
+<text x="56" y="70" class="title">Decode throughput across the full 131K window</text>
+<text x="56" y="98" class="subtitle">Qwen3.8-27B-FP8 · vLLM 0.27.1 · TP=2 · FP8 E4M3 KV · median of three fixed 256-token outputs</text>
+<line x1="72.0" y1="636.0" x2="922.0" y2="636.0" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="640.0" text-anchor="end" class="axis">40</text>
+<line x1="72.0" y1="564.6" x2="922.0" y2="564.6" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="568.6" text-anchor="end" class="axis">45</text>
+<line x1="72.0" y1="493.1" x2="922.0" y2="493.1" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="497.1" text-anchor="end" class="axis">50</text>
+<line x1="72.0" y1="421.7" x2="922.0" y2="421.7" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="425.7" text-anchor="end" class="axis">55</text>
+<line x1="72.0" y1="350.3" x2="922.0" y2="350.3" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="354.3" text-anchor="end" class="axis">60</text>
+<line x1="72.0" y1="278.9" x2="922.0" y2="278.9" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="282.9" text-anchor="end" class="axis">65</text>
+<line x1="72.0" y1="207.4" x2="922.0" y2="207.4" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="211.4" text-anchor="end" class="axis">70</text>
+<line x1="72.0" y1="136.0" x2="922.0" y2="136.0" stroke="#ded6c8" stroke-width="1"/>
+<text x="60.0" y="140.0" text-anchor="end" class="axis">75</text>
+<line x1="72.0" y1="136.0" x2="72.0" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="72.0" y="660.0" text-anchor="middle" class="axis">0%</text>
+<line x1="284.5" y1="136.0" x2="284.5" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="284.5" y="660.0" text-anchor="middle" class="axis">25%</text>
+<line x1="497.0" y1="136.0" x2="497.0" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="497.0" y="660.0" text-anchor="middle" class="axis">50%</text>
+<line x1="709.5" y1="136.0" x2="709.5" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="709.5" y="660.0" text-anchor="middle" class="axis">75%</text>
+<line x1="922.0" y1="136.0" x2="922.0" y2="636.0" stroke="#eee7dc" stroke-width="1"/>
+<text x="922.0" y="660.0" text-anchor="middle" class="axis">100%</text>
+<line x1="794.5" y1="136.0" x2="794.5" y2="636.0" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="788.5" y="154.0" text-anchor="end" class="small" fill="#92400e">Hermes compaction target · 85%</text>
+<text x="497.0" y="688.0" text-anchor="middle" class="label">Terminal active context occupancy</text>
+<text x="20" y="386.0" text-anchor="middle" transform="rotate(-90 20 386.0)" class="label">Client-observed decode (tokens/s)</text>
+<polyline points="77.0,517.9 126.8,525.0 179.9,531.9 286.2,542.3 392.4,552.4 498.7,560.4 604.9,569.4 711.2,577.3 817.4,585.8 870.5,590.6 897.1,593.2 922.0,594.0" fill="none" stroke="#334155" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="517.9" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="126.8" cy="525.0" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="179.9" cy="531.9" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="286.2" cy="542.3" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="392.4" cy="552.4" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="498.7" cy="560.4" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="604.9" cy="569.4" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="711.2" cy="577.3" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="817.4" cy="585.8" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="870.5" cy="590.6" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="897.1" cy="593.2" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<circle cx="922.0" cy="594.0" r="4.5" fill="#fffaf0" stroke="#334155" stroke-width="3"/>
+<polyline points="77.0,373.0 126.8,359.6 179.9,344.8 286.2,370.8 392.4,395.2 498.7,398.9 604.9,380.9 711.2,430.8 817.4,428.4 870.5,429.7 897.1,417.1 922.0,395.4" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="373.0" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="126.8" cy="359.6" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="179.9" cy="344.8" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="286.2" cy="370.8" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="392.4" cy="395.2" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="498.7" cy="398.9" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="604.9" cy="380.9" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="711.2" cy="430.8" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="817.4" cy="428.4" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="870.5" cy="429.7" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="897.1" cy="417.1" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<circle cx="922.0" cy="395.4" r="4.5" fill="#fffaf0" stroke="#0284c7" stroke-width="3"/>
+<polyline points="77.0,208.6 126.8,213.5 179.9,234.5 286.2,223.0 392.4,297.6 498.7,300.1 604.9,366.8 711.2,326.8 817.4,378.0 870.5,346.1 897.1,406.0 922.0,399.2" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="208.6" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="126.8" cy="213.5" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="179.9" cy="234.5" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="286.2" cy="223.0" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="392.4" cy="297.6" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="498.7" cy="300.1" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="604.9" cy="366.8" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="711.2" cy="326.8" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="817.4" cy="378.0" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="870.5" cy="346.1" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="897.1" cy="406.0" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="922.0" cy="399.2" r="4.5" fill="#fffaf0" stroke="#7c3aed" stroke-width="3"/>
+<polyline points="77.0,243.6 126.8,194.4 179.9,189.5 286.2,208.6 392.4,281.5 498.7,282.5 604.9,290.9 711.2,315.8 817.4,289.4 870.5,356.8 897.1,417.8 922.0,382.3" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.0" cy="243.6" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="126.8" cy="194.4" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="179.9" cy="189.5" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="286.2" cy="208.6" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="392.4" cy="281.5" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="498.7" cy="282.5" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="604.9" cy="290.9" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="711.2" cy="315.8" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="817.4" cy="289.4" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="870.5" cy="356.8" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="897.1" cy="417.8" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<circle cx="922.0" cy="382.3" r="4.5" fill="#fffaf0" stroke="#ea580c" stroke-width="3"/>
+<rect x="956.0" y="148.0" width="270" height="340" rx="16" fill="#f3eadb" stroke="#d8cfbf"/>
+<text x="976.0" y="180.0" class="label">Near empty → full context</text>
+<line x1="976.0" y1="212.0" x2="1004.0" y2="212.0" stroke="#334155" stroke-width="4"/>
+<text x="1014.0" y="217.0" class="label">Parent</text>
+<text x="976.0" y="242.0" class="value">48.27 → 42.94</text>
+<text x="1146.0" y="242.0" class="small">11.0% loss</text>
+<line x1="976.0" y1="276.0" x2="1004.0" y2="276.0" stroke="#0284c7" stroke-width="4"/>
+<text x="1014.0" y="281.0" class="label">MTP-1</text>
+<text x="976.0" y="306.0" class="value">58.41 → 56.84</text>
+<text x="1146.0" y="306.0" class="small">2.7% loss</text>
+<line x1="976.0" y1="340.0" x2="1004.0" y2="340.0" stroke="#7c3aed" stroke-width="4"/>
+<text x="1014.0" y="345.0" class="label">MTP-2</text>
+<text x="976.0" y="370.0" class="value">69.92 → 56.57</text>
+<text x="1146.0" y="370.0" class="small">19.1% loss</text>
+<line x1="976.0" y1="404.0" x2="1004.0" y2="404.0" stroke="#ea580c" stroke-width="4"/>
+<text x="1014.0" y="409.0" class="label">MTP-3</text>
+<text x="976.0" y="434.0" class="value">67.47 → 57.76</text>
+<text x="1146.0" y="434.0" class="small">14.4% loss</text>
+<text x="72" y="704" class="small">The final point is 130,816 prompt tokens + 256 generated tokens = exactly 131,072 active tokens.</text>
+</svg>

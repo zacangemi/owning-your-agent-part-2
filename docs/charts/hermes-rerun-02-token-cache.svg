@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610" role="img" aria-labelledby="title desc">
+  <title id="title">Prefix cache reuse and MTP acceptance</title>
+  <desc id="desc">Prefix cache hit rate was 88.76 percent. MTP accepted 76.69 percent of drafted tokens.</desc>
+  <rect width="1100" height="610" rx="24" fill="#f3ecdf"/>
+  <text x="54" y="62" font-family="system-ui,sans-serif" font-size="31" font-weight="800" fill="#17263f">Token reuse made the long run practical</text>
+  <text x="54" y="91" font-family="system-ui,sans-serif" font-size="16" fill="#5f6570">Cumulative vLLM counters across 247 completed requests</text>
+  <text x="54" y="148" font-family="system-ui,sans-serif" font-size="20" font-weight="750" fill="#17263f">Prefix processing · 16,275,414 queried tokens</text>
+  <rect x="54" y="170" width="992" height="62" rx="12" fill="#d7ccbc"/>
+  <rect x="54" y="170" width="880" height="62" rx="12" fill="#496986"/>
+  <text x="78" y="207" font-family="system-ui,sans-serif" font-size="18" font-weight="750" fill="#fff">14,446,400 cache hits · 88.76%</text>
+  <text x="944" y="197" font-family="system-ui,sans-serif" font-size="13" font-weight="750" fill="#17263f">1,829,014</text>
+  <text x="944" y="216" font-family="system-ui,sans-serif" font-size="13" fill="#17263f">computed</text>
+  <text x="54" y="287" font-family="system-ui,sans-serif" font-size="20" font-weight="750" fill="#17263f">MTP-2 · 550,352 drafted tokens</text>
+  <rect x="54" y="309" width="992" height="62" rx="12" fill="#d7ccbc"/>
+  <rect x="54" y="309" width="761" height="62" rx="12" fill="#8f5a1a"/>
+  <text x="78" y="346" font-family="system-ui,sans-serif" font-size="18" font-weight="750" fill="#fff">422,078 accepted · 76.69%</text>
+  <text x="832" y="336" font-family="system-ui,sans-serif" font-size="13" font-weight="750" fill="#17263f">128,274</text>
+  <text x="832" y="355" font-family="system-ui,sans-serif" font-size="13" fill="#17263f">rejected</text>
+  <g font-family="system-ui,sans-serif">
+    <rect x="54" y="426" width="475" height="114" rx="14" fill="#faf6ee" stroke="#cfc4b4"/>
+    <text x="78" y="459" font-size="14" font-weight="750" fill="#5f6570">FIRST SPECULATIVE POSITION</text>
+    <text x="78" y="508" font-size="39" font-weight="850" fill="#17263f">83.08%</text>
+    <rect x="571" y="426" width="475" height="114" rx="14" fill="#faf6ee" stroke="#cfc4b4"/>
+    <text x="595" y="459" font-size="14" font-weight="750" fill="#5f6570">SECOND SPECULATIVE POSITION</text>
+    <text x="595" y="508" font-size="39" font-weight="850" fill="#17263f">70.31%</text>
+    <text x="54" y="579" font-size="14" fill="#5f6570">Prefix hits save physical prefill work; they do not erase logical context. MTP acceptance remains workload-specific.</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+[Unit]
+Description=Brevity Intelligence local Qwen vLLM server
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/code/owning-your-agent-part-2
+Environment=VLLM_MTP_TOKENS=2
+Environment=VLLM_SPECULATIVE_METHOD=mtp
+ExecStart=%h/code/owning-your-agent-part-2/scripts/start-qwen3.8-27b-fp8-vllm.sh
+Restart=on-failure
+RestartSec=10
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=120
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -59,9 +59,16 @@ identifiers, and unredacted conversations are intentionally omitted.
   mislabeled as total nightly shortfall, and the model must not promise that a
   speculative schedule will clear accumulated debt.
 
+## 2026-09-01 — Reviewed field-test evidence
+
+- Published six owner-approved Telegram screenshots documenting the unattended
+  briefing and subsequent data questions.
+- Removed embedded EXIF/XMP metadata and used descriptive, identifier-free file
+  names before committing the images.
+
 ## Publication boundary
 
-- Public: source code, synthetic tests, aggregate charts, sanitized reports,
-  and a benchmark-only browser artifact.
+- Public: source code, synthetic tests, aggregate charts, sanitized reports, a
+  benchmark-only browser artifact, and the reviewed field-test screenshots.
 - Private: credentials, token stores, health snapshots, raw traces, runtime
-  logs, Telegram identifiers, and screenshots pending explicit redaction.
+  logs, Telegram identifiers, and all raw or unreviewed conversations.

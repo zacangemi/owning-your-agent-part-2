@@ -10,9 +10,10 @@ The project has two parts:
    through Hermes and Telegram.
 
 The public repository contains source code, synthetic offline tests, aggregate
-benchmark charts, and a sanitized browser artifact. It deliberately excludes
-OAuth credentials, rotating tokens, raw WHOOP records, raw model traces, local
-configuration, Telegram identifiers, and conversation screenshots.
+benchmark charts, a sanitized browser artifact, and a small set of reviewed
+Telegram screenshots from the field test. It deliberately excludes OAuth
+credentials, rotating tokens, raw WHOOP records, raw model traces, local
+configuration, Telegram identifiers, and raw or unreviewed conversations.
 
 ## Selected deployment
 
@@ -32,6 +33,7 @@ configuration, Telegram identifiers, and conversation screenshots.
 - [Full 131K context study](docs/context-curve/README.md)
 - [Agent-generated field guide](docs/field-guide/index.html)
 - [Hermes token reuse and MTP chart](docs/charts/hermes-rerun-02-token-cache.svg)
+- [Telegram field-test screenshots](docs/screenshots/telegram/README.md)
 
 The exact SVGs referenced by the article are:
 

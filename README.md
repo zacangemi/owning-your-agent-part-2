@@ -34,6 +34,7 @@ configuration, Telegram identifiers, and raw or unreviewed conversations.
 - [Agent-generated field guide](docs/field-guide/index.html)
 - [Hermes token reuse and MTP chart](docs/charts/hermes-rerun-02-token-cache.svg)
 - [Telegram field-test screenshots](docs/screenshots/telegram/README.md)
+- [Archived Brevity Intelligence privacy-policy publication record](docs/compliance/README.md)
 
 The exact SVGs referenced by the article are:
 

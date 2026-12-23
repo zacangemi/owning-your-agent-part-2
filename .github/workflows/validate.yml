@@ -1,0 +1,26 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run the unit tests
+        run: |
+          python3 -m unittest -v \
+            tests/test_whoop_server.py \
+            tests/test_whoop_agent_bridge.py \
+            tests/test_whoop_morning_gate.py

@@ -1,5 +1,7 @@
 # Owning Your Agent, Part 2
 
+[![Repository validation](https://github.com/zacangemi/owning-your-agent-part-2/actions/workflows/validate.yml/badge.svg)](https://github.com/zacangemi/owning-your-agent-part-2/actions/workflows/validate.yml)
+
 An inference-engineering and local-agent case study built around Qwen3.8-27B-FP8,
 vLLM, Hermes Agent, and owner-authorized WHOOP sleep and recovery data.
 
